@@ -16,3 +16,9 @@ Each entry gives the exact prompt, what the AI proposed, and what we verified or
 - AI answer (summary): with 57/43 balance no resampling is needed, but report PR-AUC, precision and recall for the phishing class rather than accuracy, because a one-line rule on the `https://www.` pattern already reaches 99.56% accuracy.
 - What I verified myself: reproduced the 99.56% rule accuracy in the notebook.
 - Final decision: accuracy is secondary; Set A vs Set B comparison and external test on URL-Phish are mandatory.
+
+## Entry 3 (Daniel FOSSO): submission for week2
+- Decision area: Submission
+- Exact prompt: But honestly i don't know what i'm supposed to give for the week 2. The 02_eda ? The github link ?
+- AI answer (summary): The zip from github.
+- Final decision: I take the zip.
