@@ -81,7 +81,7 @@ Pygments==2.21.0
 pyparsing==3.3.3
 python-dateutil==4.0.0
 python-json-logger==4.2.0
-pywinpty==3.1.2
+pywinpty==3.1.2; sys_platform == "win32"
 PyYAML==6.0.4
 pyzmq==27.3.0
 referencing==0.37.0
@@ -113,3 +113,6 @@ webcolors==25.10.0
 webencodings==0.6.1
 websocket-client==1.9.2
 widgetsnbextension==4.0.16
+xgboost==3.4.1
+pyarrow==26.0.1
+xgboost==3.4.1
