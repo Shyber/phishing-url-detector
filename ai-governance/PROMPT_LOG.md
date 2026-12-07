@@ -41,3 +41,13 @@ Each entry gives the exact prompt, what the AI proposed, and what we verified or
 - AI answer (summary): Set A (features of the full URL) reaches about 0.998 PR-AUC with every model because of the https://www. pattern of the legitimate URLs. Do the grid search and the ensembles on Set B (host only), and keep Set A as a reference.
 - What I verified myself: I ran the baselines on both sets with the grouped folds. Logistic regression gave 0.998 on Set A and 0.827 on Set B. On URL-Phish, the Set A models fell to 0.23 and 0.20, while the Set B models kept 0.69 to 0.75.
 - Final decision: tuning and ensembles on Set B. Set A is reported once for the comparison.
+
+## Entry 6 (Saurel KAMGA): turning the final model into an API
+- prompt: ideas to improve the results
+- Decision area: reduce false positives and shortcuts in the data
+- Exact prompt: "comment je peux improve mes resultats"
+- AI answer (summary): fix the subdomain bias (legitimate sites in PhiUSIIL almost never have a subdomain, so `accounts.google.com` gets 0.74), add a whitelist of popular domains, use a third independent test set, and never tune on the test sets.
+- Final decision: no change yet. The API keeps XGBoost on Set B.
+- Decision area: deployment, same features at training and at inference
+- What I checked myself: I started the API on my Mac and sent a request from the `/docs` page. For `http://paypal-login.web.app/verify` it returned a probability of 0.9815 and the label phishing. The AI also reported that the retrained model gets a test PR-AUC of 0.8686, against 0.869 in `03_models.ipynb`.
+- Final decision: the API serves the team's final model (XGBoost on Set B). The default threshold is 0.5 and it can be changed in each request.

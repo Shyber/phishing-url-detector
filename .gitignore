@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 train.csv
 test.csv
+Miniforge3-MacOSX-x86_64.sh
+.DS_Store

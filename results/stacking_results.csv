@@ -1,0 +1,17 @@
+Data,Model,PR-AUC,95% CI,Recall at 1% FPR,FPR at 90% recall,Strict threshold,Recall at strict,FPR at strict
+PhiUSIIL test,XGBoost (Set B),0.869,"[0.865, 0.872]",0.575,0.614,0.8,0.577,0.011
+URL-Phish,XGBoost (Set B),0.752,"[0.747, 0.760]",0.534,0.357,0.8,0.657,0.031
+PhiUSIIL test,XGBoost (Set B + keywords),0.872,"[0.868, 0.875]",0.581,0.609,0.802,0.583,0.011
+URL-Phish,XGBoost (Set B + keywords),0.757,"[0.752, 0.764]",0.548,0.372,0.802,0.661,0.031
+PhiUSIIL test,"CNN, hostname (with TLD)",0.926,"[0.924, 0.929]",0.694,0.331,0.708,0.681,0.007
+URL-Phish,"CNN, hostname (with TLD)",0.865,"[0.860, 0.871]",0.701,0.139,0.708,0.772,0.028
+PhiUSIIL test,"CNN, hostname without TLD",0.886,"[0.883, 0.889]",0.563,0.494,0.833,0.553,0.008
+URL-Phish,"CNN, hostname without TLD",0.751,"[0.745, 0.759]",0.526,0.413,0.833,0.638,0.028
+PhiUSIIL test,Average: XGBoost + CNN without TLD,0.895,"[0.891, 0.898]",0.583,0.453,0.72,0.576,0.009
+URL-Phish,Average: XGBoost + CNN without TLD,0.777,"[0.771, 0.785]",0.556,0.296,0.72,0.669,0.033
+PhiUSIIL test,Stack: XGBoost + CNN without TLD,0.897,"[0.894, 0.900]",0.606,0.451,0.839,0.6,0.008
+URL-Phish,Stack: XGBoost + CNN without TLD,0.793,"[0.788, 0.801]",0.605,0.285,0.839,0.698,0.033
+PhiUSIIL test,Stack: XGBoost + CNN with TLD,0.926,"[0.924, 0.929]",0.695,0.32,0.775,0.681,0.007
+URL-Phish,Stack: XGBoost + CNN with TLD,0.865,"[0.860, 0.871]",0.703,0.139,0.775,0.778,0.03
+PhiUSIIL test,Stack: XGBoost + both CNNs,0.927,"[0.925, 0.930]",0.697,0.317,0.784,0.684,0.007
+URL-Phish,Stack: XGBoost + both CNNs,0.863,"[0.858, 0.869]",0.7,0.135,0.784,0.782,0.031

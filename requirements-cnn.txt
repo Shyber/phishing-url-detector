@@ -1,0 +1,3 @@
+# Extra packages for the character-level CNN (notebooks/05_char_cnn.ipynb)
+# Needs a platform with a PyTorch wheel (Linux, Windows, Apple Silicon). Not available for Intel Macs.
+torch==2.15.0

@@ -1,0 +1,4 @@
+# Extra packages for the API (install after requirements.txt)
+fastapi==0.165.2
+uvicorn==0.54.0
+pytest

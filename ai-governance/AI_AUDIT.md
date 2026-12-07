@@ -32,3 +32,15 @@ Case 5 (caught by Olivia GHOUMO): unclear and wrong setup commands
 - AI output: the AI gave a Python check (`import sys, sklearn, xgboost`) without saying it had to run in a notebook, gave Windows commands for the virtual environment, and did not notice that requirements.txt contains pywinpty, a Windows-only package.
 - How it was caught: the Python lines were run in the Ubuntu terminal. There, `import` is an ImageMagick command, so it took a screenshot and saved a 58 MB file named "xgboost" in the repo root. `file xgboost` showed it was a PostScript image. The machine is Ubuntu, so the Windows commands did not apply.
 - Correction: we deleted the file before any commit. The AI now labels each block as terminal or notebook cell and gives Linux commands. pywinpty is marked `; sys_platform == "win32"` in requirements.txt, so pip skips it on Linux and Mac.
+
+Case 6 (caught by Saurel KAMGA): setup commands that did not work on my Mac
+
+- AI output: to run the API, the AI gave `source .venv/bin/activate`, then `pip install -r requirements-api.txt` and `uvicorn api.main:app --reload`, as if the virtual environment already existed. Later it suggested `brew install libomp` to fix an XGBoost error.
+- How it was caught: the terminal answered "no such file or directory: .venv/bin/activate" and "command not found: pip". After I created the environment, XGBoost failed with "Library not loaded: @rpath/libomp.dylib" (Python 3.14, macOS). Homebrew does not work on my Intel Mac, so the `brew` fix could not be used.
+- Correction: I installed Miniforge, created a conda environment with Python 3.12 and installed xgboost, scikit-learn, pandas, tldextract, fastapi, uvicorn and pytest from conda-forge, which brings OpenMP. The API then started. Note: these versions are not the ones pinned in `requirements.txt`. The model is saved in XGBoost JSON format, so it loads with other versions.
+
+Case 7 (flagged by the AI, checked with a test I asked for, Saurel KAMGA): a better score that came mostly from the TLD
+
+- AI output: the first results of the hostname CNN looked much better than our final model (PR-AUC 0.923 against 0.869 on the PhiUSIIL test set, 0.863 against 0.751 on URL-Phish).
+- How it was caught: the AI itself said it did not know why the CNN was better, and that the TLD could be a sampling effect of the data sets. I asked for the test without TLD. Replacing the TLD by `.com` made the score drop to 0.863 and 0.699, which is below XGBoost on URL-Phish. Retrained without TLD, the CNN gets 0.882 and 0.741, close to XGBoost. The TLDs are also not balanced between the classes (for example `.org`, `.edu` and `.de` among the most frequent TLDs of the legitimate sites, `web.app` and `.top` only among those of the phishing ones).
+- Correction: we do not present the CNN as better in general, we report the result without TLD, and the API keeps XGBoost. Limit: the retrained CNN still sees part of the platform name (`paypal-login.web` for `paypal-login.web.app`), so the platform shortcut is only partly removed.
